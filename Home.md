@@ -7,9 +7,13 @@ This wiki is intended to help developers set up and contribute to Mukurtu CMS. F
 * Remove the composer-installed Mukurtu and replace with a git checkout:
 ```
 cd web/profiles/contrib
+rm mukurtu-cms -rd
 git clone git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu-cms
-cd ../../../
 ddev composer config repositories.local-dev path web/profiles/contrib/mukurtu-cms
+# composer update will switch to the git checkout, but delete the directory...
+ddev composer update
+# ...so it needs to be checked out again. Future composer update calls will leave it in place.
+git clone git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu-cms
 ddev composer update
 ```
 * Now changes to the `web/profiles/contrib/mukurtu-cms/composer.json` file will affect the overall project.
