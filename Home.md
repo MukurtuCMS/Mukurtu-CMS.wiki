@@ -5,9 +5,9 @@ This wiki is intended to help developers set up and contribute to Mukurtu CMS. F
 
 * Install Mukurtu using the normal DDEV installation steps (see the README.md).
 * Remove the composer-installed Mukurtu and replace with a git checkout:
-```
+```bash
 cd web/profiles
-rm mukurtu -rd
+rm -rd mukurtu
 git clone git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu
 ddev composer config repositories.local-dev path web/profiles/mukurtu
 # composer update will switch to the git checkout, but delete the directory...
@@ -22,12 +22,12 @@ ddev composer update
 
 When using `ddev composer`, it will always modify the root `composer.json` file, regardless of which directory the terminal is in. So in order to add a new dependency to `web/profiles/mukurtu/composer.json`, the path must be passed to composer, such as this:
 
-```
+```bash
 ddev composer require drupal/example --working-dir=web/profiles/mukurtu --no-update --no-install
 ```
 
 And then the root composer can take it into account and install it with:
-```
+```bash
 ddev composer update
 ```
 
