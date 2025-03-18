@@ -32,6 +32,7 @@ Which should return something like `/home/[user]/.config/nvm/20.4.0/bin/npm`.
 
 ```
 cd ./web/profiles/mukurtu/tests/playwright
+npm install
 npx playwright install
 # Linux and Windows WSL2 only:
 npx playwright install-deps
