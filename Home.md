@@ -1,4 +1,4 @@
-This wiki is intended to help developers set up and contribute to Mukurtu CMS. For end-user documentation, see [Mukurtu User Manual](https://mukurtudocs.readthedocs.io/en/latest/).
+This wiki is intended to help developers set up and contribute to Mukurtu CMS. For end-user documentation, see [Mukurtu User Manual](https://mukurtu-user-manual.readthedocs.io/).
 
 ## Installing Mukurtu CMS for Development
 
