@@ -9,7 +9,7 @@ Tests can be run with the following (from the project root):
 # Copy the Mukurtu test suite PHPUnit configuration file to the root:
 cp ./web/profiles/mukurtu/phpunit.ddev.xml ./phpunit.xml
 # Run all tests:
-ddev exec phpunit --verbose --testsuite kernel
+ddev exec phpunit --display-all-issues --testsuite kernel
 ```
 
 ## Running Playwright Tests
