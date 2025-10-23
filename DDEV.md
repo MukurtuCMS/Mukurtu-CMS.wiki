@@ -15,13 +15,23 @@ If you are using Reclaim Hosting...
 
 1. Log into the cPanel, and select the "File Manager" tool.
 
+![cPanel](embeds/ddev_cpanel_filemanager.png)
+
 2. Locate the root directory of the Mukurtu 3 site. It will usually be identified by it's domain name, and will usually either be in the main folder, or located within the `public_html` directory.
 
 3. Select (do not open) the root directory, and choose "Compress". The compression type does not matter. Select "Compress files".
 
+![File manager](embeds/ddev_filemanager_list.png)
+
+![File manager compress prompt](embeds/ddev_compress.png)
+
 4. Close the results window.
 
+![File manager compress prompt](embeds/ddev_compression_results.png)
+
 5. Locate the compressed file in the same directory and select "Download". Name it something like `name_of_v3_site` and save it somewhere you can locate easily.
+
+![File manager download](embeds/ddev_zip.png)
 
 ### Export/dump the Mukurtu 3 database
 
@@ -35,13 +45,21 @@ If you are using Reclaim Hosting...
 
 1. Log into the cPanel, and select the "My Apps" tool.
 
+![cPanel](embeds/ddev_cpanel_myapps.png)
+
 2. Find the site, and select "Edit".
 
 3. Select "Settings" and then "Database". Make note of the "Database Name".
 
+![app settings](embeds/ddev_appsettings.png)
+
 4. Return to the cPanel and select the "Backup" tool.
 
+![cPanel](embeds/ddev_cpanel_backup.png)
+
 5. Click on the database you identified earlier to download it as a `.sql.gz` file. Save it somewhere you can locate easily.
+
+![Backup](embeds/ddev_backup.png)
 
 ## Install Mukurtu 4
 
@@ -97,7 +115,9 @@ Note: .sql is only one possible format you can have for the dump file. Run `ddev
 
 1. Log in to the Mukurtu 4 site.
 
-2. Navigate to /admin/content and delete the "Mukurtu Homepage" item. 
+2. Navigate to `/admin/content` and delete the "Mukurtu Homepage" item. 
+
+![Screenshot of content view](embeds/ddev_homepage.png)
 
 3. At the v4 dashboard, follow the "Migrate from Mukurtu CMS version 3" link, or just visit <your ddev site domain>/admin/migrate :
 
