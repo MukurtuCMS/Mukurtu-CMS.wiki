@@ -8,9 +8,8 @@
 
 You will need the complete directory of the Mukurtu 3 site so that the media assets and other components can be migrated into Mukurtu 4.
 
-**General advice?**
-
 **Reclaim Hosting**
+
 If you are using Reclaim Hosting...
 
 1. Log into the cPanel, and select the "File Manager" tool.
@@ -38,9 +37,11 @@ If you are using Reclaim Hosting...
 You need to dump the SQL database from your Mukurtu 3 site so that the contents can be migrated into Mukurtu 4. 
 
 **From a terminal**
+
 That is usually done with a command like `export-db -f <db_filename_here>.sql` from the project root in a terminal.
 
 **Reclaim Hosting** 
+
 If you are using Reclaim Hosting...
 
 1. Log into the cPanel, and select the "My Apps" tool.
@@ -151,9 +152,11 @@ This page shows you a table of all the stuff that will be migrated. Give it a lo
 This page tells you the result of the migration. It will tell you all the types of content it migrated and how many items of those types were migrated. It will also tell you if any errors occurred during migration further down in the Migration Failures and Warnings section:
 
 ### Common migration errors:
+
 "File does not exist" errors: "Migration mukurtu_cms_v3_file_private: Source ID 2: mukurtu_cms_v3_file_private:uri:file_copy: File '/var/www/html/web/mukurtu3dev/sites/default/files/private/atoms/audio/testaudio.mp3' does not exist"
 
 - The local v3 project copy does not contain the file testaudio.mp3 . To resolve the error, copy the file to your project's web/<your mukurtu 3 project>/sites/default/files/private/atoms/ directory in the appropriate file type folder (e.g., /audio for audio files, /image for image files, etc.)
 
 ### In between migrations...
+
 Often when testing migration stuff, you'll need to run migrations over and over to get them right. You must clear the v4 database every time you want to run a migration. You can do this with the command ddev drush sql-drop -y . This drops all tables in the default db db , which is our v4 db.
