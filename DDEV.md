@@ -151,6 +151,8 @@ This page shows you a table of all the stuff that will be migrated. Give it a lo
 
 This page tells you the result of the migration. It will tell you all the types of content it migrated and how many items of those types were migrated. It will also tell you if any errors occurred during migration further down in the Migration Failures and Warnings section:
 
+7. Run a cache clear
+
 ### Common migration errors:
 
 "File does not exist" errors: "Migration mukurtu_cms_v3_file_private: Source ID 2: mukurtu_cms_v3_file_private:uri:file_copy: File '/var/www/html/web/mukurtu3dev/sites/default/files/private/atoms/audio/testaudio.mp3' does not exist"
@@ -160,3 +162,13 @@ This page tells you the result of the migration. It will tell you all the types 
 ### In between migrations...
 
 Often when testing migration stuff, you'll need to run migrations over and over to get them right. You must clear the v4 database every time you want to run a migration. You can do this with the command ddev drush sql-drop -y . This drops all tables in the default db db , which is our v4 db.
+
+## Clean up
+
+After completing the migration:
+
+1. Verify that content and media are displaying as expected.
+
+2. Move the Mukurtu 3 database and directory out of the Mukurtu 4 project.
+
+3. Verify content and media again.
