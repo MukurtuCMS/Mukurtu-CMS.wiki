@@ -52,7 +52,7 @@ If you are using Reclaim Hosting...
 
 3. Select "Settings" and then "Database". Make note of the "Database Name".
 
-![app settings](embeds/ddev_appsettings.png)
+![app settings](embeds/ddev_app_settings.png)
 
 4. Return to the cPanel and select the "Backup" tool.
 
