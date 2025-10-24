@@ -13,19 +13,16 @@
 
 ### Download the Mukurtu 3 project directory
 
-You will need the complete directory of the Mukurtu 3 site so that the media assets and other components can be migrated into Mukurtu 4.
+- You will need the complete directory of the Mukurtu 3 site so that the media assets and other components can be migrated into Mukurtu 4.
 
-**Reclaim Hosting**
-
-If you are using Reclaim Hosting...
+**If you are using Reclaim Hosting**
 
 1. Log into the cPanel, and select the "File Manager" tool.
 
     ![cPanel](embeds/ddev_cpanel_filemanager.png)
 
 2. Locate the root directory of the Mukurtu 3 site. It will usually be identified by it's domain name, and will usually either be in the main folder, or located within the `public_html` directory.
-
-3. Select (do not open) the root directory, and choose "Compress". The compression type does not matter. Select "Compress files".
+3. Select (do not open) the root directory, and choose "Compress". The compression type does not matter, and the file name should default to the name of the Mukurtu 3 project directory. Select "Compress files".
 
     ![File manager](embeds/ddev_filemanager_list.png)
 
@@ -35,28 +32,25 @@ If you are using Reclaim Hosting...
 
     ![File manager compress prompt](embeds/ddev_compression_results.png)
 
-5. Locate the compressed file in the same directory and select "Download". Name it something like `name_of_v3_site` and save it somewhere you can locate easily.
+5. Locate the compressed file in the same directory and select "Download". Save it somewhere you can locate easily, you will move and extract it later.
 
     ![File manager download](embeds/ddev_zip.png)
 
 ### Export/dump the Mukurtu 3 database
 
-You need to dump the SQL database from your Mukurtu 3 site so that the contents can be migrated into Mukurtu 4. 
+- You need to dump or export the SQL database from your Mukurtu 3 site so that the contents can be migrated into Mukurtu 4. 
 
 **From a terminal**
 
-That is usually done with a command like `export-db -f db_filename_here.sql` from the project root in a terminal.
+- This is usually done with a command like `export-db -f my_v3_db.sql` from the project root in a terminal.
 
-**Reclaim Hosting** 
-
-If you are using Reclaim Hosting...
+**If you are using Reclaim Hosting** 
 
 1. Log into the cPanel, and select the "My Apps" tool.
 
     ![cPanel](embeds/ddev_cpanel_myapps.png)
 
 2. Find the site, and select "Edit".
-
 3. Select "Settings" and then "Database". Make note of the "Database Name".
 
     ![app settings](embeds/ddev_app_settings.png)
@@ -77,24 +71,26 @@ If you are using Reclaim Hosting...
 
 3. Configure database settings
 
-- While you have `/web/sites/default/settings.php` open, find the section "Database settings" and replace what's there with the following:
+    - While you have `/web/sites/default/settings.php` open, find the section "Database settings" and replace what's there with the following:
 
-$databases = [];
-$host = "db";
-$port = 3306;
-$driver = "mysql";
-$databases['migrate']['default'] = [
-    'database' => 'name_of_v3_site',
-    'username' => 'root',
-    'password' => 'root',
-    'host' => $host,
-    'port' => $port,
-    'driver' => $driver,
-    'prefix' => '',
-    'collation' => 'utf8mb4_general_ci',
-];
+```
+    $databases = [];
+    $host = "db";
+    $port = 3306;
+    $driver = "mysql";
+    $databases['migrate']['default'] = [
+        'database' => 'name_of_v3_site',
+        'username' => 'root',
+        'password' => 'root',
+        'host' => $host,
+        'port' => $port,
+        'driver' => $driver,
+        'prefix' => '',
+        'collation' => 'utf8mb4_general_ci',
+    ];
+```
 
-**Note that `name_of_v3_site` must match the directory name of the Mukurtu 3 site you downloaded earlier.**
+    **Note that `name_of_v3_site` must match the directory name of the Mukurtu 3 site you downloaded earlier.**
 
 ## 3) Place Mukurtu 3 directory and database into Mukurtu 4 environment
 
