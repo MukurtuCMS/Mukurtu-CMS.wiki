@@ -78,7 +78,6 @@ If you are using Reclaim Hosting...
 
 While you have `/web/sites/default/settings.php` open, find the section "Database settings" and replace what's there with the following:
 
-    ```
     $databases = [];
     $host = "db";
     $port = 3306;
@@ -93,7 +92,6 @@ While you have `/web/sites/default/settings.php` open, find the section "Databas
         'prefix' => '',
         'collation' => 'utf8mb4_general_ci',
     ];
-    ```
 
 **Note that `name_of_v3_site` must match the directory name of the Mukurtu 3 site you downloaded earlier.
 
