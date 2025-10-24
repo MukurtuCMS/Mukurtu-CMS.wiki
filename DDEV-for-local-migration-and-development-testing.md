@@ -4,13 +4,12 @@
 
 ## 1) Prepare Mukurtu 3 resources
 
-There are two example files referenced throughout this documentation. You will replace these with your own named files:
+- There are two example files referenced throughout this documentation. You will replace these with your own named files:
 
-1. `name_of_v3_site` is the complete root directory of the Mukurtu 3 site to be migrated.
+    1. `name_of_v3_site` is the complete root directory of the Mukurtu 3 site to be migrated.
+    2. `my_v3_db.sql` is the dumped/exported SQL database of the Mukurtu 3 site to be migrated.
 
-2. `my_v3_db.sql` is the dumped/exported SQL database of the Mukurtu 3 site to be migrated.
-
-The migration process will only work if the [required pre-migration activities](https://mukurtu-user-manual.readthedocs.io/migration/03Pre-Migration/) are completed on the Mukurtu 3 site before downloading the project directory and database.
+- The migration process will only work if the [required pre-migration activities](https://mukurtu-user-manual.readthedocs.io/migration/03Pre-Migration/) are completed on the Mukurtu 3 site before downloading the project directory and database.
 
 ### Download the Mukurtu 3 project directory
 
