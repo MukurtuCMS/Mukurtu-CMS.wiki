@@ -128,37 +128,37 @@ $databases['migrate']['default'] = [
 
 3. Navigate to `/admin/migrate`. Eg: `https://mukurtu4.ddev.site/admin/migrate`
 
- - From the preparation steps listed, access to the database and the v3 file directory were completed above.
- - For development purposes, placing the site into maintenance mode is not required. That IS recommended for production sites.
- - Select "Continue" when ready.
+    - From the preparation steps listed, access to the database and the v3 file directory were completed above.
+    - For development purposes, placing the site into maintenance mode is not required. That IS recommended for production sites.
+    - Select "Continue" when ready.
 
     ![start migration](embeds/ddev_migration_start.png)
 
 4. Confirm migration credentials
 
-- The "source connection" should be already be set to "migrate" because of the database settings we put into settings.php earlier, but if it isn't, set it to migrate.
-- In the "Document root for public files" field, enter: `/var/www/html/web/name_of_v3_site`
-        
-    - Recall this is the path to the local copy of the v3 project within our v4 project.
-    - DO NOT forget the beginning forward slash or you will have problems!!
+    - The "source connection" should be already be set to "migrate" because of the database settings we put into settings.php earlier, but if it isn't, set it to migrate.
+    - In the "Document root for public files" field, enter: `/var/www/html/web/name_of_v3_site`
+            
+        - Recall this is the path to the local copy of the v3 project within our v4 project.
+        - DO NOT forget the beginning forward slash or you will have problems!!
 
-- Most likely you will leave the document root for private files field blank.
-- Select "Review migration" when ready
+    - Most likely you will leave the document root for private files field blank.
+    - Select "Review migration" when ready
 
-    ![migration credentials](embeds/ddev_migration_credentials.png)
+        ![migration credentials](embeds/ddev_migration_credentials.png)
 
 5. Migration review
 
-- This review page gives a count of all site content, users, permissions, etc, that will be migrated. Give it a look over to make sure it's what you expect.
-- Select "Begin migration" when ready.
+    - This review page gives a count of all site content, users, permissions, etc, that will be migrated. Give it a look over to make sure it's what you expect.
+    - Select "Begin migration" when ready.
 
-    ![migration review](embeds/ddev_review_migration.png)
+        ![migration review](embeds/ddev_review_migration.png)
 
 6. Migration results
 
-- This page tells you the result of the migration. It will tell you all the types of content it migrated and how many items of those types were migrated. It will also tell you if any errors occurred during migration further down in the "Migration Failures and Warnings" section.
+    - This page tells you the result of the migration. It will tell you all the types of content it migrated and how many items of those types were migrated. It will also tell you if any errors occurred during migration further down in the "Migration Failures and Warnings" section.
 
-    ![successful migration](embeds/ddev_successful_migration.png)
+        ![successful migration](embeds/ddev_successful_migration.png)
 
 ## 6) Clear caches
 
