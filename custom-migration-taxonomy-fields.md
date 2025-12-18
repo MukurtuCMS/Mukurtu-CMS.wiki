@@ -7,6 +7,7 @@ This documentation uses a placeholder `Custom taxonomy`, so anywhere that or a d
 ## Overview
 There are multiple files that need to be created and edited in the Mukurtu 4 codebase to enable a custom migration of a taxonomic field. This may broadly apply to other fields as well. Custom content types, modules, and other development is not covered here.
 
+
 1. `modules/mukurtu_core/config/install/taxonomy.vocabulary.custom_taxonomy.yml`
     - This creates the taxonomy.
     - This must be done pre-migration.
