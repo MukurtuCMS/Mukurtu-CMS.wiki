@@ -1,20 +1,18 @@
 This wiki is intended to help developers set up and contribute to Mukurtu CMS. For end-user documentation, see [Mukurtu User Manual](https://mukurtu-user-manual.readthedocs.io/).
 
-## Installing Mukurtu CMS for Development
+## Updating Mukurtu CMS for Development (DDEV)
 
-
-* Install Mukurtu using the normal DDEV installation steps (see the README.md).
+* Install Mukurtu using the normal DDEV installation steps (see the [README.md](https://github.com/MukurtuCMS/Mukurtu-CMS#install-mukurtu-with-ddev)).
 * Remove the composer-installed Mukurtu and replace with a git checkout:
 ```bash
-cd web/profiles
-rm -rd mukurtu
-git clone git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu
-ddev composer config repositories.local-dev path web/profiles/mukurtu
-# composer update will switch to the git checkout, but delete the directory...
+# From project root
+rm -rf web/profiles/mukurtu mukurtu-src
+git clone -b <branch-name> git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu-src
+ddev composer config repositories.local-dev \
+  '{"type":"path","url":"mukurtu-src","options":{"symlink":false}}'
 ddev composer update
-# ...so it needs to be checked out again. Future composer update calls will leave it in place.
-git clone git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu
-ddev composer update
+ddev drush updb -y && ddev drush cr
+
 ```
 * Now changes to the `web/profiles/mukurtu/composer.json` file will affect the overall project.
 
