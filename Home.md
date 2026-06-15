@@ -4,8 +4,9 @@ This wiki is intended to help developers set up and contribute to Mukurtu CMS. F
 
 * Install Mukurtu using the normal DDEV installation steps (see the [README.md](https://github.com/MukurtuCMS/Mukurtu-CMS#install-mukurtu-with-ddev)).
 * Remove the composer-installed Mukurtu and replace with a git checkout:
+
+# From project root:
 ```bash
-# From project root
 rm -rf web/profiles/mukurtu mukurtu-src
 git clone -b <branch-name> git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu-src
 ddev composer config repositories.local-dev \
