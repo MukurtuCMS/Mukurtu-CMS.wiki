@@ -13,9 +13,21 @@ ddev composer config repositories.local-dev \
   '{"type":"path","url":"mukurtu-src","options":{"symlink":false}}'
 ddev composer update
 ddev drush updb -y && ddev drush cr
-
 ```
 * Now changes to the `web/profiles/mukurtu/composer.json` file will affect the overall project.
+
+Or, clone the whole repo, and checkout branches as needed.
+
+```bash
+rm -rf web/profiles/mukurtu mukurtu-src
+git clone -b git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu-src
+ddev composer config repositories.local-dev \
+  '{"type":"path","url":"mukurtu-src","options":{"symlink":false}}'
+ddev composer update
+ddev drush updb -y && ddev drush cr
+
+git checkout <branch_name>
+```
 
 ## Updating Composer Dependencies
 
