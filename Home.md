@@ -20,7 +20,7 @@ Or, clone the whole repo, and checkout branches as needed.
 
 ```bash
 rm -rf web/profiles/mukurtu mukurtu-src
-git clone -b git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu-src
+git clone git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu-src
 ddev composer config repositories.local-dev \
   '{"type":"path","url":"mukurtu-src","options":{"symlink":false}}'
 ddev composer update
