@@ -23,10 +23,9 @@ rm -rf web/profiles/mukurtu mukurtu-src
 git clone git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu-src
 ddev composer config repositories.local-dev \
   '{"type":"path","url":"mukurtu-src","options":{"symlink":false}}'
+git checkout <branch_name>
 ddev composer update
 ddev drush updb -y && ddev drush cr
-
-git checkout <branch_name>
 ```
 
 ## Updating Composer Dependencies
