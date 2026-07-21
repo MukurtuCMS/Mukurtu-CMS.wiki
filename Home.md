@@ -11,7 +11,8 @@ rm -rf web/profiles/mukurtu mukurtu-src
 git clone -b <branch-name> git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu-src
 ddev composer config repositories.local-dev \
   '{"type":"path","url":"mukurtu-src","options":{"symlink":false}}'
-ddev composer update
+ddev composer upgrade mukurtu/* -W
+ddev composer upgrade -W
 ddev drush updb -y && ddev drush cr
 ```
 * Now changes to the `web/profiles/mukurtu/composer.json` file will affect the overall project.
@@ -24,7 +25,8 @@ git clone git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu-src
 ddev composer config repositories.local-dev \
   '{"type":"path","url":"mukurtu-src","options":{"symlink":false}}'
 git checkout <branch_name>
-ddev composer update
+ddev composer upgrade mukurtu/* -W
+ddev composer upgrade -W
 ddev drush updb -y && ddev drush cr
 ```
 
