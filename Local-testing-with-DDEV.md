@@ -1,4 +1,20 @@
-This wiki is intended to help developers set up and contribute to Mukurtu CMS. For end-user documentation, see [Mukurtu User Manual](https://mukurtu-user-manual.readthedocs.io/).
+## Install Mukurtu with DDEV
+
+Using DDEV is the easiest way to get up and running with Mukurtu locally.
+
+* Download and install [DDEV](https://ddev.readthedocs.io/en/stable/users/install/ddev-installation/)
+* Make a new folder in which to work and initialize a DDEV project inside it. Run the following commands to download and install Mukurtu.
+```
+mkdir mukurtu
+cd mukurtu
+ddev config --project-type=drupal --docroot=web
+# Optional but recommended: install pdftotext inside the DDEV container:
+echo "RUN sudo apt -qq update; sudo apt install poppler-utils -y;" > .ddev/web-build/Dockerfile.pdftotext
+ddev start
+ddev composer create-project mukurtu/mukurtu-template:dev-main
+ddev drush si --site-name=Mukurtu --account-name=admin --account-pass=admin
+ddev launch
+```
 
 ## Updating Mukurtu CMS for Development (DDEV)
 
