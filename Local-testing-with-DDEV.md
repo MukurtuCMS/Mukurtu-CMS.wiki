@@ -24,10 +24,10 @@ ddev launch
 From project root:
 ```bash
 rm -rf web/profiles/mukurtu mukurtu-src
-git clone -b <branch-name> git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu-src
+git clone -b <branch> git@github.com:MukurtuCMS/Mukurtu-CMS.git mukurtu-src
 ddev composer config repositories.local-dev \
-  '{"type":"path","url":"mukurtu-src","options":{"symlink":false}}'
-ddev composer upgrade mukurtu/* -W
+  '{"type":"path","url":"mukurtu-src","options":{"symlink":false,"versions":{"mukurtu/mukurtu":"4.9999.9999"}}}'
+ddev composer upgrade mukurtu/mukurtu -W
 ddev composer upgrade -W
 ddev drush updb -y && ddev drush cr
 ```
